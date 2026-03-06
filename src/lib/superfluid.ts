@@ -45,13 +45,13 @@ const DEFAULT_SUBGRAPH_URL = "https://subgraph-endpoints.superfluid.dev/base-mai
 
 const POOLS_AND_DISTRIBUTIONS_QUERY = `
   query BeamrPoolsAndDistributions($token: String!) {
-    pools(where: { token: $token, perUnitFlowRate_gt: "0" }) {
+    pools(first: 1000, where: { token: $token, perUnitFlowRate_gt: "0" }) {
       id
       admin
       totalUnits
       flowRate
       perUnitFlowRate
-      poolDistributors {
+      poolDistributors(first: 1000) {
         id
         flowRate
         account {
@@ -62,7 +62,7 @@ const POOLS_AND_DISTRIBUTIONS_QUERY = `
           }
         }
       }
-      poolMembers {
+      poolMembers(first: 1000) {
         id
         units
         isConnected
